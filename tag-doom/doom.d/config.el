@@ -228,7 +228,8 @@
         org-odt-create-custom-styles-for-srcblocks nil
         ;; org-hide-leading-stars nil
         org-startup-indented nil)
-  (add-hook 'org-mode-hook 'org-num-mode))
+  (add-hook 'org-mode-hook 'org-num-mode)
+  (put 'org-export-date-timestamp-format 'safe-local-variable #'stringp))
 
 (after! org-duration
   (setq org-duration-units `(("min" . 1)
