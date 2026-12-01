@@ -261,6 +261,52 @@
   ;; (set-face-attribute 'org-superstar-item nil :family "Sarasa Term SC")
   (set-face-attribute 'org-superstar-leading nil :family "Sarasa Term SC"))
 
+(after! ox-latex
+  (setq org-latex-active-timestamp-format "%s"
+        org-latex-inactive-timestamp-format "%s"
+        org-latex-diary-timestamp-format "%s"
+        org-latex-subtitle-format "\\\\\n\\Large %s"
+        org-latex-caption-above '(table src-block special-block)
+        org-latex-default-table-environment "tblr"
+        org-latex-src-block-backend 'minted
+        org-latex-listings-options '(("basicstyle"        "\\ttfamily")
+                                     ("showstringspaces"  "false")
+                                     ("numbers"           "left")
+                                     ("numberstyle"       "\\tiny\\color{gray}")
+                                     ("frame"             "single"))
+        org-latex-minted-options '(("frame"     "single")
+                                   ("framesep"  "0pt")
+                                   ("linenos"   "true")
+                                   ("numbersep" "0.5em")))
+  (add-to-list 'org-latex-classes
+               '("ctexart"
+                 "\\documentclass[zihao=5]{ctexart}"
+                 ("\\section{%s}"       . "\\section*{%s}")
+                 ("\\subsection{%s}"    . "\\subsection*{%s}")
+                 ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
+                 ("\\paragraph{%s}"     . "\\paragraph*{%s}")
+                 ("\\subparagraph{%s}"  . "\\subparagraph*{%s}"))
+               t)
+  (add-to-list 'org-latex-classes
+               '("cazpad"
+                 "\\documentclass[11pt]{cazpad}"
+                 ("\\section{%s}"       . "\\section*{%s}")
+                 ("\\subsection{%s}"    . "\\subsection*{%s}")
+                 ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
+                 ("\\paragraph{%s}"     . "\\paragraph*{%s}")
+                 ("\\subparagraph{%s}"  . "\\subparagraph*{%s}"))
+               t)
+  (defun caz/org-latex--format-spec-fix (orig info)
+    "Call ORIG with INFO, then replace the ?c entry with raw :creator."
+    (let ((spec (funcall orig info)))
+      (let ((cell (assq ?c spec)))
+        (when cell
+          (setcdr cell (plist-get info :creator))))
+      spec))
+  (advice-add 'org-latex--format-spec :around
+              #'caz/org-latex--format-spec-fix)
+  )
+
 ;; plantuml ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (when (featurep! :lang plantuml)
