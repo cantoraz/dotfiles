@@ -8,11 +8,11 @@
 
 window {
   padding:          8px;
-  border:						2px;
+  border:           2px;
 
-	font:             "Iosevka, Symbols Nerd Font Mono 12";
+  font:             "Iosevka, Symbols Nerd Font Mono 12";
   transparency:     "real";
-	width:						480px;
+  width:            480px;
 }
 
 mainbox {
@@ -26,16 +26,16 @@ button {
 
 inputbar {
   padding:          0;
-	children: 				[ mode-switcher, entry ];
+  children:         [ mode-switcher, entry ];
 }
 
 prompt {
-  background-color: @tint;
+  background-color: @tintColor;
   vertical-align:   0.5;
 }
 
 entry {
-  text-color:       @tint;
+  text-color:       @tintColor;
   placeholder:      "…";
 }
 
@@ -49,7 +49,7 @@ message {
 
 listview {
   padding:          8px 0 0;
-  border:						1px 0 0 0;
+  border:           1px 0 0 0;
 
   columns:          1;
   dynamic:          true;
