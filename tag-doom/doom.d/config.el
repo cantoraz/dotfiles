@@ -104,6 +104,9 @@
                       (font-spec :family "Sarasa Mono SC")))
   )
 
+(after! which-key
+  (set-face-attribute 'which-key-command-description-face nil :family "Sarasa Term SC"))
+
 ;; Editing ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; Reset var `fill-column' from 80
