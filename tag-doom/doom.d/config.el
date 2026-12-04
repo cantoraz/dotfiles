@@ -140,10 +140,16 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; doom-dashboard
+
 (setq fancy-splash-image (concat doom-private-dir
                                  "banners/blackhole.png"
                                  ;; "banners/emacs-e-logo.png"
                                  ))
+
+;; treemacs
+
+(when (modulep! :ui treemacs)
+  (map! :g "M-0" #'treemacs-select-window))
 
 ;; window-select ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
