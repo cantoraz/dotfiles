@@ -150,17 +150,18 @@
 (after! ace-window
   (setq aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l)))
 
-;; (map! :after winum
-;;       "M-1" #'winum-select-window-1
-;;       "M-2" #'winum-select-window-2
-;;       "M-3" #'winum-select-window-3
-;;       "M-4" #'winum-select-window-4
-;;       "M-5" #'winum-select-window-5
-;;       "M-6" #'winum-select-window-6
-;;       "M-7" #'winum-select-window-7
-;;       "M-8" #'winum-select-window-8
-;;       "M-9" #'winum-select-window-9
-;;       "M-0" #'winum-select-window-0-or-10)
+(when (modulep! :ui window-select +numbers)
+  (map!
+   ;; :g "M-0" #'winum-select-window-0-or-10
+   :g "M-1" #'winum-select-window-1
+   :g "M-2" #'winum-select-window-2
+   :g "M-3" #'winum-select-window-3
+   :g "M-4" #'winum-select-window-4
+   :g "M-5" #'winum-select-window-5
+   :g "M-6" #'winum-select-window-6
+   :g "M-7" #'winum-select-window-7
+   :g "M-8" #'winum-select-window-8
+   :g "M-9" #'winum-select-window-9))
 
 ;; zen ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
