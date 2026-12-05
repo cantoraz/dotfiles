@@ -208,6 +208,12 @@
   (appendq! +lookup-provider-url-alist
             '(("Dict.cn" "https://dict.cn/search?q=%s"))))
 
+;; magit ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(after! magit
+  (set-face-attribute 'magit-diff-hunk-heading-highlight nil
+                      :distant-foreground "#a9a1e1" :box t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;                      Doom :os                                      ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
