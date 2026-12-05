@@ -85,6 +85,9 @@
 
 (setq frame-title-format "%b – Emacs")
 
+(add-hook! 'kill-emacs-hook
+  (defun caz/rime-lib-cleanup () (ignore-errors (rime-lib-finalize))))
+
 ;; Repository Mirror ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; (setq package-archives
@@ -132,6 +135,15 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; chinese ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(use-package! rime
+  :defer
+  :config
+  (setq rime-share-data-dir "~/.local/share/fcitx5/rime"
+        rime-show-candidate 'posframe
+        rime-posframe-style 'vertical)
+  :custom
+  (default-input-method "rime"))
 
 (after! evil-pinyin
   ;; Suppress `evil-pinyin' search pattern that appears in error message

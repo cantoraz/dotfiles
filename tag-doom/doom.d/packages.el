@@ -13,6 +13,7 @@
 (package! rainbow-mode
   :recipe (:local-repo "~/github.com/cantoraz/rainbow-mode"
            :build (:not compile)))
+(package! rime)
 
 ;; To install a package directly from a remote git repo, you must specify a
 ;; `:recipe'. You'll find documentation on what `:recipe' accepts here:
@@ -30,6 +31,8 @@
 ;; If you'd like to disable a package included with Doom, you can do so here
 ;; with the `:disable' property:
 ;; (package! builtin-package :disable t)
+
+(package! pyim :disable t)
 
 ;; You can override the recipe of a built in package without having to specify
 ;; all the properties for `:recipe'. These will inherit the rest of its recipe
