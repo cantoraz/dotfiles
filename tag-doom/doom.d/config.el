@@ -131,6 +131,19 @@
 ;;                      Doom :input                                   ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+;; chinese ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(after! evil-pinyin
+  ;; Suppress `evil-pinyin' search pattern that appears in error message
+  ;; when search fails
+  (defun caz/fix-evil-pinyin-search-failed (orig data context signal)
+    (when (and (eq (car data) 'search-failed)
+               (string-match-p "\\(?:\\[]?[^]]+\\]\\)+" (cadr data)))
+      (setcdr data (list (car evil-ex-search-pattern))))
+    (funcall orig data context signal))
+  (advice-add (symbol-value 'command-error-function)
+              :around #'caz/fix-evil-pinyin-search-failed))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;                      Doom :completion                              ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
