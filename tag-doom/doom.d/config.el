@@ -208,6 +208,9 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; dired ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(after! dirvish
+  (setq dirvish-time-format-string "%Y-%m-%d %R"))
 (after! dirvish-subtree
   (set-face-attribute 'dirvish-subtree-state nil :family "Sarasa Term SC")
   ;; (setq! dirvish-subtree-state-style 'plus)
