@@ -173,8 +173,8 @@
 
 ;; treemacs
 
-(when (modulep! :ui treemacs)
-  (map! :g "M-0" #'treemacs-select-window))
+;; (when (modulep! :ui treemacs)
+;;   (map! :g "M-0" #'treemacs-select-window))
 
 ;; window-select ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -183,7 +183,7 @@
 
 (when (modulep! :ui window-select +numbers)
   (map!
-   ;; :g "M-0" #'winum-select-window-0-or-10
+   :g "M-0" #'winum-select-window-0-or-10
    :g "M-1" #'winum-select-window-1
    :g "M-2" #'winum-select-window-2
    :g "M-3" #'winum-select-window-3
