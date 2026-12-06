@@ -236,8 +236,9 @@
 ;; magit ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (after! magit
+  (set-face-attribute 'magit-diff-hunk-heading nil :box "#4e4f67")
   (set-face-attribute 'magit-diff-hunk-heading-highlight nil
-                      :distant-foreground "#a9a1e1" :box t))
+                      :distant-foreground "#a9a1e1" :box "#a9a1e1"))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;                      Doom :os                                      ;;
