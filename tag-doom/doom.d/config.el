@@ -164,12 +164,17 @@
 ;;                      Doom :ui                                      ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; doom-dashboard
+;; dashboard
 
-(setq fancy-splash-image (concat doom-private-dir
-                                 "banners/blackhole.png"
-                                 ;; "banners/emacs-e-logo.png"
-                                 ))
+(when (modulep! :ui dashboard)
+  (defun caz/image-splash-smoothing (image)
+    (cond ((+dashboard-buffer-p (current-buffer)) t)
+          (t (image--default-smoothing image))))
+  (setq image-transform-smoothing #'caz/image-splash-smoothing
+        fancy-splash-image (concat doom-private-dir
+                                   "banners/blackhole.png"
+                                   ;; "banners/emacs-e-logo.png"
+                                   )))
 
 ;; treemacs
 
