@@ -215,7 +215,9 @@
 ;; dired ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (after! dirvish
-  (setq dirvish-time-format-string "%Y-%m-%d %R"))
+  (setq dirvish-time-format-string "%Y-%m-%d %R")
+  ;; workaround of interference with hl-line-mode in dirvish
+  (add-hook! 'diredfl-mode-hook :append #'hl-line-mode))
 (after! dirvish-subtree
   (set-face-attribute 'dirvish-subtree-state nil :family "Sarasa Term SC")
   ;; (setq! dirvish-subtree-state-style 'plus)
