@@ -201,7 +201,7 @@
 
 ;; zen ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(when (featurep! :ui zen)
+(when (modulep! :ui zen)
   (setq +zen-text-scale 0))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -239,7 +239,7 @@
 
 ;; lookup ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(when (featurep! :tools lookup)
+(when (modulep! :tools lookup)
   (appendq! +lookup-provider-url-alist
             '(("Dict.cn" "https://dict.cn/search?q=%s"))))
 
@@ -361,7 +361,7 @@
 
 ;; plantuml ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(when (featurep! :lang plantuml)
+(when (modulep! :lang plantuml)
   (setq plantuml-jar-path "/usr/share/java/plantuml/plantuml.jar"))
 
 ;; python ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
